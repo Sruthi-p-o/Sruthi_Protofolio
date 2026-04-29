@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potthuru Sruthi — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --dark: #1A1A18;
+    --accent: #2D6A4F;
+    --accent-light: #52B788;
+    --accent-pale: #D8F3DC;
+    --muted: #6B7280;
+    --card-bg: #FFFFFF;
+    --border: #E5E0D8;
+    --highlight: #B7E4C7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247, 244, 239, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(82, 183, 136, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent-pale);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--dark);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #245A41; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--dark);
+    border: 1.5px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* HERO CARD */
+  .hero-card {
+    background: white;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+  }
+  .avatar-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-pale), var(--highlight));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .hero-card .role { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .stat-box {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+  .stat-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-box .label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    color: var(--dark);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .skill-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--accent-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+  .skill-card h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .skill-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .exp-section { background: white; }
+  .exp-timeline { max-width: 800px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 140px;
+    top: 8px; bottom: -3rem;
+    width: 1px;
+    background: var(--border);
+  }
+  .exp-item:last-child::before { display: none; }
+  .exp-date { font-size: 0.8rem; color: var(--muted); font-weight: 500; padding-top: 0.2rem; }
+  .exp-dot {
+    position: absolute;
+    left: calc(140px + 2rem - 5px);
+    top: 8px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .exp-content { padding-left: 2.5rem; }
+  .exp-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.8rem; }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-light);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    border-left: 4px solid var(--accent);
+  }
+  .edu-degree { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .edu-school { color: var(--accent); font-size: 0.875rem; margin-bottom: 0.3rem; }
+  .edu-year { font-size: 0.8rem; color: var(--muted); }
+
+  /* TOOLS BADGES */
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .tool-badge {
+    background: var(--accent-pale);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    border: 1px solid var(--highlight);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--dark);
+    color: white;
+  }
+  .contact-section .section-tag { color: var(--accent-light); }
+  .contact-section .section-title { color: white; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-desc { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent-light); }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text { animation: fadeUp 0.7s ease both; }
+  .hero-card { animation: fadeUp 0.7s ease 0.2s both; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    section { padding: 3rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-item::before { display: none; }
+    .exp-dot { display: none; }
+    .exp-content { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PS</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-text">
+    <span class="hero-tag">Open to Opportunities</span>
+    <h1>Potthuru<br><em>Sruthi</em></h1>
+    <p class="hero-desc">Data Analyst with expertise in SQL, Excel &amp; Power BI — turning raw data into clear, actionable insights for financial and business intelligence teams.</p>
+    <div class="hero-cta">
+      <a href="mailto:potturusruthi1353@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/potthurusruthi" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="avatar-circle">PS</div>
+    <h3>Potthuru Sruthi</h3>
+    <p class="role">Data Analyst · Mumbai, India</p>
+    <div class="tools-wrap" style="margin-top:0">
+      <span class="tool-badge">SQL</span>
+      <span class="tool-badge">Excel</span>
+      <span class="tool-badge">Power BI</span>
+      <span class="tool-badge">Python</span>
+      <span class="tool-badge">GCP</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num">5+</div>
+        <div class="label">Months Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">B.Tech</div>
+        <div class="label">CSE Graduate</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">2</div>
+        <div class="label">Roles Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">CCBP</div>
+        <div class="label">NxtWave Fellow</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-tag">What I Bring</p>
+  <h2 class="section-title">Core Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <h4>SQL & Databases</h4>
+      <p>Writing complex queries to extract, validate, and analyze structured data. Experience with Microsoft SQL and GCP databases.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h4>Excel & Reporting</h4>
+      <p>Advanced Excel for data filtering, reconciliation, performance tracking, and financial reporting workflows.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <h4>Data Analytics</h4>
+      <p>Identifying discrepancies, monitoring data quality, and coordinating with technical teams for resolution.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <h4>Cloud Infrastructure</h4>
+      <p>GCP experience — setting up VMs, networking resources, monitoring server performance and uptime with Grafana.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <h4>Supervised Learning</h4>
+      <p>Machine learning fundamentals with applied data modeling and pattern recognition techniques.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <h4>Full-Stack Development</h4>
+      <p>Building web applications with modern frameworks, passionate about bridging data and front-end interfaces.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section" id="experience">
+  <p class="section-tag">Career Journey</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-date">Dec 2025 – Present</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-title">Data Analyst</div>
+        <div class="exp-company">Peritus Inc · Client: Mahindra Finance</div>
+        <ul class="exp-points">
+          <li>Supporting financial business applications and operational data management</li>
+          <li>Writing SQL queries to extract, validate, and analyze structured data</li>
+          <li>Using Excel for filtering, reporting, reconciliation, and performance tracking</li>
+          <li>Identifying data discrepancies and coordinating issue resolution with technical teams</li>
+          <li>Monitoring application workflows to ensure accurate data processing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Apr – Sep 2025</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-title">Cloud Infrastructure Trainee</div>
+        <div class="exp-company">SLK · India</div>
+        <ul class="exp-points">
+          <li>Monitored cloud infrastructure performance on Google Cloud Platform (GCP)</li>
+          <li>Set up virtual machines, networking resources, and databases</li>
+          <li>Tracked server performance, resource utilization, and system uptime using Grafana</li>
+          <li>Managed and queried Microsoft SQL databases</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-tag">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">B.Tech in Computer Science Engineering</div>
+      <div class="edu-school">Presidency University, Bangalore</div>
+      <div class="edu-year">2021 – 2025</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">CCBP 4.0 Intensive Fellow</div>
+      <div class="edu-school">NxtWave</div>
+      <div class="edu-year">Full-Stack & Data Development Programme</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Intermediate – MPC</div>
+      <div class="edu-school">Sri Chaitanya College of Education</div>
+      <div class="edu-year">April 2019 – March 2021</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Class 10</div>
+      <div class="edu-school">Sai Vijetha School</div>
+      <div class="edu-year">June 2018 – March 2019</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <p class="section-tag" style="margin-bottom: 0.5rem;">Tools & Technologies</p>
+    <div class="tools-wrap">
+      <span class="tool-badge">SQL (Microsoft SQL)</span>
+      <span class="tool-badge">Microsoft Excel</span>
+      <span class="tool-badge">Power BI</span>
+      <span class="tool-badge">Google Cloud Platform</span>
+      <span class="tool-badge">Grafana</span>
+      <span class="tool-badge">Python</span>
+      <span class="tool-badge">Data Reconciliation</span>
+      <span class="tool-badge">Supervised Learning</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-tag">Let's Connect</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-desc">I'm actively looking for Data Analyst opportunities where I can bring strong SQL, Excel, and analytics skills to help teams make data-driven decisions.</p>
+      <a href="mailto:potturusruthi1353@gmail.com" class="btn-primary" style="display:inline-block">Send an Email ↗</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:potturusruthi1353@gmail.com" class="contact-link">
+        <div class="contact-icon">✉️</div>
+        potturusruthi1353@gmail.com
+      </a>
+      <a href="tel:+917207021036" class="contact-link">
+        <div class="contact-icon">📱</div>
+        +91 720 702 1036
+      </a>
+      <a href="https://www.linkedin.com/in/potthurusruthi" target="_blank" class="contact-link">
+        <div class="contact-icon">💼</div>
+        linkedin.com/in/potthurusruthi
+      </a>
+      <a href="https://github.com/Sruthi-p-o" target="_blank" class="contact-link">
+        <div class="contact-icon">💻</div>
+        github.com/Sruthi-p-o
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Potthuru Sruthi · Data Analyst · Mumbai, India
+</footer>
+
+</body>
+</html>
